@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetAddress;
+import java.net.SocketException;
 
 public class CommonSSLSocketImpl implements CommonSSLSocket {
 
@@ -56,5 +57,10 @@ public class CommonSSLSocketImpl implements CommonSSLSocket {
 		}
 
 		return sslSocket.getInetAddress();
+	}
+
+	@Override
+	public void setSoTimeout(int timeoutInMilliseconds) throws SocketException {
+		sslSocket.setSoTimeout(timeoutInMilliseconds);
 	}
 }

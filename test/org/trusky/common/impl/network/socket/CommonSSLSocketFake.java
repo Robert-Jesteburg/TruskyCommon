@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetAddress;
+import java.net.SocketException;
 
 /**
  * Fake für CommonSSLSocket zu Testzwecken.
@@ -53,6 +54,12 @@ public class CommonSSLSocketFake implements CommonSSLSocket {
 			throw new IOException("Socket ist geschlossen");
 		}
 		return inetAddress;
+	}
+
+	@Override
+	public void setSoTimeout(int timeoutInMilliseconds) throws SocketException {
+		// Keine Implementierung für den Fake erforderlich
+		// Diese Methode kann leer bleiben oder eine Ausnahme werfen, wenn gewünscht
 	}
 
 	public void setInputStream(InputStream inputStream) {
