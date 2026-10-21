@@ -1,7 +1,7 @@
 package org.trusky.common.api.network.message.conversations.exception.abort;
 
-public class CommonWrongConnectionIDConversationException extends CommonTerminatingConversationException {
-	
+public class CommonWrongConnectionIDConversationException extends CommonConversationAbortException {
+
 	public CommonWrongConnectionIDConversationException(String message) {
 		super(message);
 	}

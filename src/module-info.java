@@ -22,5 +22,9 @@ open module org.trusky.common {
 	exports org.trusky.common.api.util;
 	exports org.trusky.common.api.configuration;
 	exports org.trusky.common.api.database;
+	exports org.trusky.common.api.network.message.conversations;
+	exports org.trusky.common.api.network.message.conversations.exception;
+	exports org.trusky.common.api.network.message.conversations.exception.abort;
+	exports org.trusky.common.api.network.message.type;
 
 }

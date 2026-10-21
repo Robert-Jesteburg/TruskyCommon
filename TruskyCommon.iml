@@ -9,6 +9,7 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="google.inject.guice" level="project" />
+    <orderEntry type="library" name="jgiven" level="project" scope="TEST" />
     <orderEntry type="module-library">
       <library>
         <CLASSES>

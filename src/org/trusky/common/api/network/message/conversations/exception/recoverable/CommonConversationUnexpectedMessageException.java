@@ -4,7 +4,7 @@ package org.trusky.common.api.network.message.conversations.exception.recoverabl
  * Thrown if the messages isn't expected (that is, it does not belong to the conversation, at least not in the
  * current state).
  */
-public class CommonConversationUnexpectedMessageException extends CommonRecoverableConversationException {
+public class CommonConversationUnexpectedMessageException extends CommonConversationRecoverableException {
 
 	public CommonConversationUnexpectedMessageException(String message) {
 		super(message);
