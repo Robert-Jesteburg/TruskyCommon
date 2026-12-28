@@ -8,9 +8,9 @@ public interface CommonClientSSLConnectionHandler {
 
 	/**
 	 * Handles the complete communication, from logon to any actions or requests until logoff. Will terminate if
-	 * shutdownFlag is set to true, or if the client disconnects. The client socket will be closed when this method
-	 * returns.
-	 *
+	 * shutdownFlag is set to true, or if the client disconnects. The accept loop owns {@code clientSocket} and
+	 * closes it after this method completes, whether it returns normally or throws an exception. Implementations
+	 * must not close {@code clientSocket}.
 	 */
 	void handleCommunication();
 }

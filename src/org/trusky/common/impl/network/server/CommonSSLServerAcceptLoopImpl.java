@@ -9,11 +9,12 @@ import org.trusky.common.api.network.socket.CommonSSLServerSocket;
 import org.trusky.common.api.network.socket.CommonSSLSocket;
 
 import java.net.SocketException;
+import java.net.SocketTimeoutException;
 
-// FIXME write test
 public class CommonSSLServerAcceptLoopImpl implements CommonSSLServerAcceptLoop {
 
-	private boolean isRunning = false;
+	private static final System.Logger LOGGER = System.getLogger(CommonSSLServerAcceptLoopImpl.class.getName());
+	private volatile boolean isRunning = false;
 
 	private final CommonSSLServerSocket sslServerSocket;
 	private final CommonClientConnectionHandlerFactory connectionHandlerFactory;
@@ -22,8 +23,7 @@ public class CommonSSLServerAcceptLoopImpl implements CommonSSLServerAcceptLoop 
 
 	CommonSSLServerAcceptLoopImpl(CommonSSLServerSocket sslServerSocket,
 								  CommonClientConnectionHandlerFactory connectionHandlerFactory,
-								  CommonFlagContainer shutdownFlag,
-								  RunnableExecutor runnableExecutor) {
+								  CommonFlagContainer shutdownFlag, RunnableExecutor runnableExecutor) {
 		this.sslServerSocket = sslServerSocket;
 		this.connectionHandlerFactory = connectionHandlerFactory;
 		this.shutdownFlag = shutdownFlag;
@@ -36,22 +36,56 @@ public class CommonSSLServerAcceptLoopImpl implements CommonSSLServerAcceptLoop 
 		sslServerSocket.setSoTimeout(1000);
 
 		isRunning = true;
-		while (!shutdownFlag.getFlag()) {
-			try {
-				CommonSSLSocket clientSocket = sslServerSocket.accept();
-				CommonClientSSLConnectionHandler handler =
-						connectionHandlerFactory.createClientConnectionHandler(clientSocket, shutdownFlag);
-				// Thread creation is now delegated to the injected RunnableExecutor
-				// This allows for better testability (tests can inject a synchronous executor)
-				runnableExecutor.execute(() -> handler.handleCommunication());
-			} catch (Exception e) {
+		try {
+			while (!shutdownFlag.getFlag()) {
+				CommonSSLSocket clientSocket;
+				try {
+					clientSocket = sslServerSocket.accept();
+				} catch (SocketTimeoutException ignored) {
+					continue;
+				} catch (java.io.IOException exception) {
+					if (shutdownFlag.getFlag()) {
+						break;
+					}
+					throw asSocketException("TLS accept loop failed", exception);
+				} catch (RuntimeException exception) {
+					if (shutdownFlag.getFlag()) {
+						break;
+					}
+					throw asSocketException("TLS accept loop failed", exception);
+				}
 
-				// FIXME log error, then continue
-				e.printStackTrace();
+				try {
+					CommonClientSSLConnectionHandler handler =
+							connectionHandlerFactory.createClientConnectionHandler(clientSocket, shutdownFlag);
+					runnableExecutor.execute(() -> handleConnection(clientSocket, handler));
+				} catch (RuntimeException exception) {
+					try {
+						clientSocket.close();
+					} catch (java.io.IOException closeException) {
+						exception.addSuppressed(closeException);
+					}
+					throw asSocketException("Unable to dispatch TLS client connection", exception);
+				}
 			}
+		} finally {
+			isRunning = false;
 		}
-		isRunning = false;
+	}
 
+	private void handleConnection(CommonSSLSocket clientSocket, CommonClientSSLConnectionHandler handler) {
+		try (clientSocket) { // Closes clientSocket after call to handleCommunication() returns (with or without
+			// exception)
+			handler.handleCommunication();
+		} catch (java.io.IOException | RuntimeException exception) {
+			LOGGER.log(System.Logger.Level.WARNING, "TLS client connection handler failed", exception);
+		}
+	}
+
+	private SocketException asSocketException(String message, Exception cause) {
+		SocketException exception = new SocketException(message);
+		exception.initCause(cause);
+		return exception;
 	}
 
 	@Override

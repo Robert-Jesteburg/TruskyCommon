@@ -3,12 +3,12 @@ package org.trusky.common.api.configuration;
 public interface ServerPortConfiguration extends Configuration {
 
 	/**
-	 * @return the port to listen for normal connections
+	 * @return the TLS listener port, or zero when that listener is disabled
 	 */
 	int getConnectionPort();
 
 	/**
-	 * @return the unsecured port used to allow new clients to request the certificate
+	 * @return the unencrypted listener port, or zero when that listener is disabled
 	 */
 	int getUnsecuredConnectionPort();
 

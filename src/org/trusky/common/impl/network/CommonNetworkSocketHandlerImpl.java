@@ -74,6 +74,7 @@ public class CommonNetworkSocketHandlerImpl implements CommonNetworkSocketHandle
 			LOGGER.error("Unable to create key manager factory for type " + configuration.getKeymanagerType());
 			throw e;
 		}
+		keymanagerFactoryWrapper.init(keyStore, configuration.getKeystorePassword());
 
 		CommonSSLContext sslContext = InjectorFactory.getInstance(CommonSSLContext.class);
 		try {

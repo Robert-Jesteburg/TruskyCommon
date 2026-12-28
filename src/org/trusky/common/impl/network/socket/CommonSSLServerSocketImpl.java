@@ -28,7 +28,7 @@ public class CommonSSLServerSocketImpl implements CommonSSLServerSocket {
 	}
 
 	@Override
-	public void close() throws Exception {
+	public void close() throws IOException {
 		sslServerSocket.close();
 	}
 }

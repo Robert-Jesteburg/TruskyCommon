@@ -6,6 +6,7 @@ public interface ConfigurationReader<CONFIGTYPE extends Configuration> {
 
 	// Some general property names
 	public static final String STANDARD_PORT = "connection.port";
+	public static final String UNSECURED_PORT = "connection.unsecured.port";
 	public static final String SHUTDOWN_PORT = "connection.shutdown.port";
 	public static final String KEYSTORE_TYPE = "keystore.type"; // "JKS"
 	public static final String KEYSTORE_PATH = "keystore.path";

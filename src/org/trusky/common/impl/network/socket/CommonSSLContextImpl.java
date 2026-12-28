@@ -6,6 +6,7 @@ import org.trusky.common.api.network.socket.CommonKeymanagerFactoryWrapper;
 import org.trusky.common.api.network.socket.CommonSSLContext;
 import org.trusky.common.impl.network.server.CommonSSLServerSocketFactoryImpl;
 
+import javax.net.ssl.KeyManager;
 import javax.net.ssl.SSLContext;
 import java.security.KeyManagementException;
 
@@ -19,18 +20,19 @@ public class CommonSSLContextImpl implements CommonSSLContext {
 
 	@Override
 	public void initForServer(CommonKeymanagerFactoryWrapper keyManagerFactory) throws KeyManagementException {
-
 		if (keyManagerFactory == null) {
-			throw new IllegalArgumentException("The keyManagerFCTORY MUST NOT BE NULL.");
+			throw new IllegalArgumentException("The key manager factory must not be null.");
 		}
 
-		if (!(keyManagerFactory instanceof CommonKeymanagerFactoryWrapperImpl)) {
-			throw new IllegalArgumentException("KeyManagerFactory is of illegal type " + keyManagerFactory.getClass()
-					.getCanonicalName() + ".");
-		}
+		initForServer(keyManagerFactory.getKeyManagers());
+	}
 
-		CommonKeymanagerFactoryWrapperImpl ckmf = (CommonKeymanagerFactoryWrapperImpl) keyManagerFactory;
-		sslContext.init(ckmf.getKeyManagers(), null, null);
+	@Override
+	public void initForServer(KeyManager[] keyManagers) throws KeyManagementException {
+		if (keyManagers == null || keyManagers.length == 0) {
+			throw new IllegalArgumentException("At least one server key manager is required for TLS.");
+		}
+		sslContext.init(keyManagers.clone(), null, null);
 	}
 
 	@Override

@@ -1,11 +1,9 @@
 package org.trusky.common.api.network.socket;
 
 import java.io.IOException;
-import java.net.SocketException;
 
-public interface CommonSSLServerSocket extends AutoCloseable {
+public interface CommonSSLServerSocket extends CommonServerSocket {
 
+	@Override
 	CommonSSLSocket accept() throws IOException;
-
-	void setSoTimeout(int timeoutInMilliSeconds) throws SocketException;
 }
