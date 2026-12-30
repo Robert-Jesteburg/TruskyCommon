@@ -4,11 +4,10 @@ import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import org.trusky.common.api.network.socket.CommonFlagContainer;
 import org.trusky.common.api.network.socket.CommonSSLContext;
-import org.trusky.common.impl.network.socket.CommonFlagContainerImpl;
 import org.trusky.common.impl.network.socket.factory.CommonNetworkFactoryModule;
 
-import javax.inject.Singleton;
 import javax.net.ssl.SSLContext;
+import javax.inject.Singleton;
 import java.security.NoSuchAlgorithmException;
 
 public class CommonNetworkSocketModule extends AbstractModule {
