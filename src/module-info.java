@@ -6,6 +6,7 @@ open module org.trusky.common {
 	requires com.google.common;
 	requires org.apache.logging.log4j;
 	requires org.jetbrains.annotations;
+	requires static org.bouncycastle.provider;
 	requires java.sql;
 
 	exports org.trusky.common.api.application;
@@ -22,6 +23,7 @@ open module org.trusky.common {
 	exports org.trusky.common.api.util;
 	exports org.trusky.common.api.configuration;
 	exports org.trusky.common.api.database;
+	exports org.trusky.common.api.crypto.pake;
 	exports org.trusky.common.api.network.message.conversations;
 	exports org.trusky.common.api.network.message.conversations.exception;
 	exports org.trusky.common.api.network.message.conversations.exception.abort;
